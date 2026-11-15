@@ -9,7 +9,7 @@ public class GetCourseSpec : BaseSpecifications<Course, int>
     {
         if (!string.IsNullOrEmpty(paginationParams.Search))
         {
-            AddCriteria(c => c.Name.ToLower().Contains(paginationParams.Search.ToLower()));
+            AddCriteria(c => c.NameEn.ToLower().Contains(paginationParams.Search.ToLower()) || c.NameAr.ToLower().Contains(paginationParams.Search.ToLower()));
         }
         AddOrderBy(c => c.Id);
         AddInclude(c => c.Sections);

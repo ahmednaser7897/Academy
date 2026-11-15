@@ -11,8 +11,11 @@ public class CourseConfiguration : IEntityTypeConfiguration<Course>
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).UseIdentityColumn(0, 1);
 
-        builder.Property(x => x.Name)
-            .HasColumnType("VARCHAR")
+        builder.Property(x => x.NameAr)
+            .HasColumnType("NVARCHAR")
+            .HasMaxLength(255).IsRequired();
+        builder.Property(x => x.NameEn)
+            .HasColumnType("NVARCHAR")
             .HasMaxLength(255).IsRequired();
 
         builder.Property(x => x.Price).IsRequired().HasPrecision(15, 2);

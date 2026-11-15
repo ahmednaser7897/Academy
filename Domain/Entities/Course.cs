@@ -4,7 +4,8 @@ namespace Domain.Entities;
 
 public class Course : IEntity<int>
 {
-    public required string Name { get; set; }
+    public required string NameEn { get; set; }
+    public required string NameAr { get; set; }
     public required decimal Price { get; set; }
 
     // one course may has many sections (Optional)
@@ -13,7 +14,7 @@ public class Course : IEntity<int>
     public ICollection<Section> Sections { get; set; } = [];
     public override string ToString()
     {
-        return $"Course Name: {Name} | Id: {Id} | Price {Price}";
+        return $"Course Name: {NameEn} | Id: {Id} | Price {Price}";
     }
 }
 

@@ -120,6 +120,9 @@
   <data name="Failed" xml:space="preserve">
     <value>فشلت العمليه</value>
   </data>
+  <data name="Invalid user name or password" xml:space="preserve">
+    <value> كلمه السر او البريد غير صحيح</value>
+  </data>
   <data name="Loged in successfully" xml:space="preserve">
     <value>تم تسجيل الدخول بنجاح</value>
   </data>

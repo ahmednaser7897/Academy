@@ -37,6 +37,7 @@ public static class ServiceCollectionExtentions
         services.AddScoped<AppInterceptor>();
         services.AddJWTAuthentication(configuration, env);
         services.AddAuthorizationBasedPolicy();
+        services.AddCustomLocalization();
     }
     private static void AddAppConfigurations(this IServiceCollection services, IConfiguration configuration)
     {

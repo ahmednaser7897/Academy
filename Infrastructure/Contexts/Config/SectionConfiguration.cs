@@ -16,7 +16,7 @@ public class SectionConfiguration
             .UseIdentityColumn(1, 1);
 
         builder.Property(x => x.Name)
-            .HasColumnType("VARCHAR")
+            .HasColumnType("NVARCHAR")
             .HasMaxLength(255)
             .IsRequired();
 

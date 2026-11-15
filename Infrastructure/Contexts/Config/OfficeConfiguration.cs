@@ -12,7 +12,7 @@ public class OfficeConfiguration : IEntityTypeConfiguration<Office>
         builder.Property(x => x.Id).UseIdentityColumn(0, 1);
 
         builder.Property(x => x.Name)
-           .HasColumnType("VARCHAR")
+           .HasColumnType("NVARCHAR")
            .HasMaxLength(255).IsRequired();
 
         // Exclude soft-deleted courses from all queries by default.

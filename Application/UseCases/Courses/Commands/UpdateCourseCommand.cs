@@ -10,7 +10,7 @@ namespace Application.UseCases.Courses.Commands;
 
 public class UpdateCourseCommand : IRequest<BaseApiResponse<bool>>
 {
-    public required CourseDto Dto { get; set; }
+    public required CreateCourseDto Dto { get; set; }
     public required int Id { get; set; }
 
 }
@@ -19,9 +19,7 @@ public class UpdateCourseCommandHandler(IUnitOfWork UnitOfWork, ILogger<UpdateCo
     public async Task<BaseApiResponse<bool>> Handle(UpdateCourseCommand request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Updating {Course} with Id {Id}", nameof(Course), request.Id);
-        var model = await UnitOfWork.Courses.GetById(request.Id);
-        if (model == null)
-            throw new NotFoundException(nameof(Course), request.Id);
+        var model = await UnitOfWork.Courses.GetById(request.Id) ?? throw new NotFoundException(nameof(Course), request.Id);
         request.Dto.Id = model.Id;
         await UnitOfWork.Courses.Update(request.Dto.ToEntit());
         var state = await UnitOfWork.Complete();

@@ -1,4 +1,6 @@
+using Application.Resources;
 using Domain.Entities;
+using static Application.Resources.LocalizableHelber;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -45,7 +47,7 @@ public class SectionDto
             Id = model.Id,
             Name = model.Name,
             CourseId = model.CourseId,
-            CourseName = model.Course?.Name,
+            CourseName = GetLocalized(model.Course?.NameEn ?? "", model.Course?.NameAr ?? ""),
             InstructorId = model.InstructorId,
             InstructorName = model.Instructor?.User?.Name,
             ScheduleId = model.ScheduleId,

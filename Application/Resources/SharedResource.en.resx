@@ -120,6 +120,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Failed</value>
   </data>
+  <data name="Invalid user name or password" xml:space="preserve">
+    <value>Invalid user name or password</value>
+  </data>
   <data name="Loged in successfully" xml:space="preserve">
     <value>Loged in successfully</value>
   </data>

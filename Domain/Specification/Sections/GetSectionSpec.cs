@@ -10,7 +10,9 @@ public class GetSectionSpec : BaseSpecifications<Section, int>
         if (paginationParams != null && !string.IsNullOrEmpty(paginationParams.Search))
         {
             AddCriteria(s => s.Name.ToLower().Contains(paginationParams.Search.ToLower())
-                          || (s.Course != null && s.Course.Name.ToLower().Contains(paginationParams.Search.ToLower())));
+                          || (s.Course != null && s.Course.NameEn.ToLower().Contains(paginationParams.Search.ToLower()))
+                          || (s.Course != null && s.Course.NameAr.ToLower().Contains(paginationParams.Search.ToLower()))
+                        );
         }
         AddOrderBy(s => s.Id);
         AddInclude(s => s.Course);

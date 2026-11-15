@@ -9,13 +9,13 @@ namespace Application.UseCases.Courses.Commands;
 
 public class CreateCourseCommand : IRequest<BaseApiResponse<bool>>
 {
-    public required CourseDto Dto { get; set; }
+    public required CreateCourseDto Dto { get; set; }
 }
 public class CreateCourseCommandHandler(IUnitOfWork UnitOfWork, ILogger<CreateCourseCommandHandler> Logger) : IRequestHandler<CreateCourseCommand, BaseApiResponse<bool>>
 {
     public async Task<BaseApiResponse<bool>> Handle(CreateCourseCommand request, CancellationToken cancellationToken)
     {
-        Logger.LogInformation("Creating {Course} With Name {Name}", nameof(Course), request.Dto.Name);
+        Logger.LogInformation("Creating {Course} With Name {Name}", nameof(Course), request.Dto.NameEn);
         await UnitOfWork.Courses.Add(request.Dto.ToEntit());
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Course)} created successfully") : BaseApiResponse<bool>.Fail("Failed to create course");
