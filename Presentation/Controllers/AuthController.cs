@@ -5,11 +5,13 @@ using Domain.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Presentation.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[EnableRateLimiting("FixedWindowPolicy")]
 public class AuthController(IMediator Mediator) : ControllerBase
 {
     [HttpPost("login")]
