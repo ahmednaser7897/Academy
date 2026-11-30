@@ -47,7 +47,7 @@ public static class IdentityRolesSeeder
                     var errors = string.Join(", ",
                         result.Errors.Select(e => e.Description));
 
-                    throw new CusttomExption(
+                    throw new BadRequestException(
                         $"Failed to create role '{role}': {errors}");
                 }
             }
@@ -81,7 +81,7 @@ public static class IdentityRolesSeeder
                     var errors = string.Join(", ",
                         createResult.Errors.Select(e => e.Description));
 
-                    throw new CusttomExption(
+                    throw new BadRequestException(
                         $"Failed to create Owner: {errors}");
                 }
             }
@@ -97,7 +97,7 @@ public static class IdentityRolesSeeder
                     var errors = string.Join(", ",
                         roleResult.Errors.Select(e => e.Description));
 
-                    throw new CusttomExption(
+                    throw new BadRequestException(
                         $"Failed to assign Owner role: {errors}");
                 }
             }

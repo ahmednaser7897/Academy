@@ -19,13 +19,13 @@ public class AuthService(UserManager<ApplicationUser> userManager, RoleManager<I
         var user = await _userManager.FindByEmailAsync(Dto.Email);
         if (user != null)
         {
-            throw new CusttomExption("User already exists");
+            throw new BadRequestException("User already exists");
         }
         //check if the phone number exists
         var phone = await _userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == Dto.Phone);
         if (phone != null)
         {
-            throw new CusttomExption("Phone number already exists");
+            throw new BadRequestException("Phone number already exists");
         }
         //create a new user
         user = new ApplicationUser
@@ -47,13 +47,13 @@ public class AuthService(UserManager<ApplicationUser> userManager, RoleManager<I
         //if the user is created successfully
         if (!result.Succeeded)
         {
-            throw new CusttomExption("User creation failed");
+            throw new BadRequestException("User creation failed");
         }
         //check if role exists
         var roleExists = await _roleManager.RoleExistsAsync(role);
         if (!roleExists)
         {
-            throw new CusttomExption($"Role {role} is not found ");
+            throw new NotFoundException(message: $"Role {role} is not found ");
         }
         //add user to a role
         await _userManager.AddToRoleAsync(user, role);
@@ -65,12 +65,12 @@ public class AuthService(UserManager<ApplicationUser> userManager, RoleManager<I
     {
         //check if the user exists
         var user = await _userManager.FindByEmailAsync(Dto.Email)
-        ?? throw new CusttomExption("Invalid user name or password");
+        ?? throw new BadRequestException("Invalid user name or password");
 
         //check if the password is correct
         if (!await _userManager.CheckPasswordAsync(user, Dto.Password))
         {
-            throw new CusttomExption("Invalid user name or password");
+            throw new BadRequestException("Invalid user name or password");
         }
 
         //get user roles
@@ -96,7 +96,7 @@ public class AuthService(UserManager<ApplicationUser> userManager, RoleManager<I
     public async Task<bool> DeleteUser(string userId)
     {
         var user = await _userManager.FindByIdAsync(userId)
-        ?? throw new CusttomExption("User not found");
+        ?? throw new NotFoundException(resourceName: "User", id: userId);
         var result = await _userManager.DeleteAsync(user);
         return result.Succeeded;
     }

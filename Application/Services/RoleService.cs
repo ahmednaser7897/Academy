@@ -12,7 +12,7 @@ public class RoleService(RoleManager<IdentityRole> roleManager) : IRoleService
     {
         var roleEntity = await roleManager.RoleExistsAsync(role);
         if (roleEntity)
-            throw new CusttomExption("Role already exists");
+            throw new BadRequestException("Role already exists");
         var result = await roleManager.CreateAsync(new IdentityRole
         {
             Name = role,
@@ -21,26 +21,26 @@ public class RoleService(RoleManager<IdentityRole> roleManager) : IRoleService
         if (!result.Succeeded)
         {
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-            throw new CusttomExption($"Failed to create role: {errors}");
+            throw new BadRequestException($"Failed to create role: {errors}");
         }
         return true;
     }
 
     public async Task<bool> DeleteRole(string id)
     {
-        var role = await roleManager.FindByIdAsync(id) ?? throw new CusttomExption("Role not found");
+        var role = await roleManager.FindByIdAsync(id) ?? throw new NotFoundException(resourceName: "Role", id: id);
         var result = await roleManager.DeleteAsync(role);
         if (!result.Succeeded)
         {
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-            throw new CusttomExption($"Failed to delete role: {errors}");
+            throw new BadRequestException($"Failed to delete role: {errors}");
         }
         return true;
     }
 
     public async Task<RoleDto> GetRoleById(string id)
     {
-        var role = await roleManager.FindByIdAsync(id) ?? throw new CusttomExption("Role not found");
+        var role = await roleManager.FindByIdAsync(id) ?? throw new NotFoundException(resourceName: "Role", id: id);
         return new RoleDto() { Id = role.Id, Name = role.Name! };
     }
 
@@ -52,14 +52,14 @@ public class RoleService(RoleManager<IdentityRole> roleManager) : IRoleService
 
     public async Task<bool> UpdateRole(string id, string role)
     {
-        var roleEntity = await roleManager.FindByIdAsync(id) ?? throw new CusttomExption("Role not found");
+        var roleEntity = await roleManager.FindByIdAsync(id) ?? throw new NotFoundException(resourceName: "Role", id: id);
         roleEntity.Name = role;
         roleEntity.NormalizedName = role.ToUpper();
         var result = await roleManager.UpdateAsync(roleEntity);
         if (!result.Succeeded)
         {
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-            throw new CusttomExption($"Failed to update role: {errors}");
+            throw new BadRequestException($"Failed to update role: {errors}");
         }
         return true;
     }

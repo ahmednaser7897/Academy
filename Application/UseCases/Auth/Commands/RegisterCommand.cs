@@ -36,7 +36,7 @@ public class RegisterQueryHandler(IAuthService Repository, IUnitOfWork UnitOfWor
                 {
                     if (request.OfficeId == null)
                     {
-                        throw new CusttomExption("OfficeId is required for instructor");
+                        throw new BadRequestException("OfficeId is required for instructor");
                     }
                     await CreateInstructor(value, request.OfficeId.Value);
                 }
@@ -79,7 +79,7 @@ public class RegisterQueryHandler(IAuthService Repository, IUnitOfWork UnitOfWor
         }
         else
         {
-            throw new CusttomExption("Office is not found");
+            throw new NotFoundException(resourceName: nameof(Office), id: officeId);
         }
     }
 }

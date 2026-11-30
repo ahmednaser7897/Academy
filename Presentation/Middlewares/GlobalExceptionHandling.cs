@@ -32,16 +32,12 @@ public class GlobalExceptionHandling(RequestDelegate next, ILogger<GlobalExcepti
         context.Response.StatusCode = StatusCodes.Status500InternalServerError;
         int CustomResponseStatusCode = context.Response.StatusCode;
 
-        if (ex is NotFoundException)
+        if (ex is CustomException customException)
         {
             context.Response.StatusCode = StatusCodes.Status200OK;
-            CustomResponseStatusCode = StatusCodes.Status404NotFound;
+            CustomResponseStatusCode = customException.StatusCode;
         }
-        else if (ex is CusttomExption custom)
-        {
-            context.Response.StatusCode = StatusCodes.Status200OK;
-            CustomResponseStatusCode = custom.StatusCode;
-        }
+
         object response = _env.IsDevelopment()
         ?
         new DevelopmentExceptionResponse
@@ -58,7 +54,7 @@ public class GlobalExceptionHandling(RequestDelegate next, ILogger<GlobalExcepti
         : new ProductionExceptionResponse
         {
             StatusCode = CustomResponseStatusCode,
-            Message = "An unexpected error occurred. Please contact support.",
+            Message = ex.Message,//"An unexpected error occurred. Please contact support.",
             Status = false,
             Path = context.Request.Path,
         };

@@ -85,7 +85,7 @@ public class JwtService(IOptions<JwtOptions> jwtOptions, UserManager<Application
         var updateResult = await _userManager.UpdateAsync(user);
         if (!updateResult.Succeeded)
         {
-            throw new CusttomExption("Failed to generate refresh token");
+            throw new BadRequestException("Failed to generate refresh token");
         }
         return refreshToken;
     }
@@ -93,11 +93,11 @@ public class JwtService(IOptions<JwtOptions> jwtOptions, UserManager<Application
     {
         var user = await _userManager.Users.Include(t => t.RefreshTokens)
         .FirstOrDefaultAsync(u => u.RefreshTokens.Any(t => t.Token == refreshToken)) ??
-        throw new CusttomExption("Invalid refresh token");
+        throw new BadRequestException("Invalid refresh token");
         var activeToken = user.RefreshTokens.Single(t => t.Token == refreshToken);
         if (!activeToken.IsActive)
         {
-            throw new CusttomExption("Refresh token has expired");
+            throw new BadRequestException("Refresh token has expired");
         }
         //activeToken.RevokedAt = DateTime.UtcNow;
         await _userManager.UpdateAsync(user);
@@ -109,11 +109,11 @@ public class JwtService(IOptions<JwtOptions> jwtOptions, UserManager<Application
     {
         var user = await _userManager.Users.Include(t => t.RefreshTokens)
         .FirstOrDefaultAsync(u => u.RefreshTokens.Any(t => t.Token == refreshToken)) ??
-        throw new CusttomExption("Invalid refresh token");
+        throw new BadRequestException("Invalid refresh token");
         var activeToken = user.RefreshTokens.Single(t => t.Token == refreshToken);
         if (!activeToken.IsActive)
         {
-            throw new CusttomExption("Refresh token has expired");
+            throw new BadRequestException("Refresh token has expired");
         }
         activeToken.RevokedAt = DateTime.UtcNow;
         await _userManager.UpdateAsync(user);

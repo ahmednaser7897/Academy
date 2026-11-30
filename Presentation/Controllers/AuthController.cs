@@ -11,7 +11,7 @@ namespace Presentation.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[EnableRateLimiting("FixedWindowPolicy")]
+//[EnableRateLimiting("FixedWindowPolicy")]
 public class AuthController(IMediator Mediator) : ControllerBase
 {
     [HttpPost("login")]

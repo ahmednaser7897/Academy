@@ -38,6 +38,7 @@ public static class ServiceCollectionExtentions
         services.AddJWTAuthentication(configuration, env);
         services.AddAuthorizationBasedPolicy();
         services.AddCustomLocalization();
+        services.AddRateLimiterWithFixedWindow();
     }
     private static void AddAppConfigurations(this IServiceCollection services, IConfiguration configuration)
     {

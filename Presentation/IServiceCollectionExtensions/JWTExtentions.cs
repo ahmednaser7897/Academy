@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using Presentation.Middlewares;
 using System.Text.Json;
 using System.Text;
+using Domain.Exceptions;
 
 
 namespace Presentation.IServiceCollectionExtensions;
@@ -78,9 +79,9 @@ public static class JWTExtentions
                           context.Response.ContentType = "application/json";
                           var response = GetAuthResponse(
                             IsDevelopment: env.IsDevelopment(),
-                            message: "Unauthorized. A valid access token is required.",
+                            message: UnauthorizedException.CustomMessage,
                             path: context.Request.Path.Value ?? "",
-                            statusCode: StatusCodes.Status401Unauthorized
+                            statusCode: UnauthorizedException.CustomStatusCode
                           );
                           await context.Response.WriteAsync(
                               JsonSerializer.Serialize(response, GlobalExceptionHandling.jsonOptions)
@@ -94,12 +95,12 @@ public static class JWTExtentions
                           context.Response.ContentType = "application/json";
                           var response = GetAuthResponse(
                             IsDevelopment: env.IsDevelopment(),
-                            message: "You do not have permission to access this resource.",
+                            message: ForbiddenException.CustomMessage,
                             path: context.Request.Path.Value ?? "",
-                            statusCode: StatusCodes.Status403Forbidden
+                            statusCode: ForbiddenException.CustomStatusCode
                           );
                           await context.Response.WriteAsync(
-                              JsonSerializer.Serialize(response)
+                              JsonSerializer.Serialize(response, GlobalExceptionHandling.jsonOptions)
                           );
                       }
                   };

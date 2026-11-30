@@ -26,7 +26,7 @@ public class DeleteUserCommandHandler(IAuthService Repository, IUnitOfWork UnitO
         await UnitOfWork.BeginTransactionAsync(cancellationToken);
         try
         {
-            var userId = (await UserManager.FindByIdAsync(request.UserId) ?? throw new CusttomExption("User not found")).Id;
+            var userId = (await UserManager.FindByIdAsync(request.UserId) ?? throw new NotFoundException(resourceName: "User", id: request.UserId)).Id;
             if (request.Role == nameof(UserRoles.Student))
             {
                 await DeleteStudent(userId);
@@ -52,13 +52,13 @@ public class DeleteUserCommandHandler(IAuthService Repository, IUnitOfWork UnitO
         var Students = await UnitOfWork.Students.GetAllWithSpec(new GetStudentWuthUserSpec(UserId));
         if (Students.Count == 0)
         {
-            throw new CusttomExption("Student not found");
+            throw new NotFoundException(resourceName: "Student", id: UserId);
         }
         var Student = Students[0];
         var value = await UnitOfWork.Students.Remove(Student.Id);
         if (!value)
         {
-            throw new CusttomExption("Failed to delete student");
+            throw new BadRequestException("Failed to delete student");
         }
     }
     public async Task DeleteInstructor(string UserId)
@@ -67,13 +67,13 @@ public class DeleteUserCommandHandler(IAuthService Repository, IUnitOfWork UnitO
         var Instructors = await UnitOfWork.Instructors.GetAllWithSpec(new GetInstructorWuthUserSpec(UserId));
         if (Instructors.Count == 0)
         {
-            throw new CusttomExption("Instructor not found");
+            throw new NotFoundException(resourceName: "Instructor", id: UserId);
         }
         var Instructor = Instructors[0];
         var value = await UnitOfWork.Instructors.Remove(Instructor.Id);
         if (!value)
         {
-            throw new CusttomExption("Failed to delete Instructor");
+            throw new BadRequestException("Failed to delete Instructor");
         }
     }
 }

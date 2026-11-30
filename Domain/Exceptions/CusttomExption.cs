@@ -1,9 +1,13 @@
 namespace Domain.Exceptions;
 
-public class CusttomExption : Exception
+public abstract class CustomException : Exception
 {
-    public int StatusCode { get; set; }
-    public CusttomExption(string? message, int statusCode = 400) : base(message)
+    public readonly int StatusCode;
+
+    protected CustomException(
+        string? message,
+        int statusCode)
+        : base(message)
     {
         StatusCode = statusCode;
     }

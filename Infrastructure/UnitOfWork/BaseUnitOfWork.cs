@@ -51,7 +51,7 @@ public class BaseUnitOfWork : IUnitOfWork
         if (_transaction != null)
         {
 
-            throw new CusttomExption(
+            throw new BadRequestException(
                 "A transaction is already active.");
         }
 
@@ -65,7 +65,7 @@ public class BaseUnitOfWork : IUnitOfWork
     {
         if (_transaction == null)
         {
-            throw new CusttomExption(
+            throw new BadRequestException(
                 "No active transaction.");
         }
 

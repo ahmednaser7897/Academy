@@ -11,18 +11,18 @@ namespace Presentation.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-//[Authorize(Roles = UserRoles.Admin)]
+[Authorize(Roles = UserRoles.Admin)]
 public class CourseController(IMediator Mediator) : ControllerBase
 {
     [HttpGet]
-    //[Authorize]
+    [Authorize]
     public async Task<IActionResult> Get([FromQuery] PaginationParams paginationParams)
     {
         var models = await Mediator.Send(new GetAllCoursesQuery(paginationParams));
         return Ok(models);
     }
     [HttpGet("{id}")]
-    //[Authorize]
+    [Authorize]
     public async Task<IActionResult> GetById(int id)
     {
         var response = await Mediator.Send(new GetCourseByIdQuery(id));

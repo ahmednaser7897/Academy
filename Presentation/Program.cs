@@ -1,10 +1,8 @@
 using Infrastructure.Seeders;
-using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Options;
 using Presentation.IServiceCollectionExtensions;
 using Presentation.Middlewares;
 using Serilog;
-using System.Threading.RateLimiting;
 
 namespace Presentation;
 
@@ -17,18 +15,6 @@ public static class Program
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
         builder.Services.AddHttpContextAccessor();
-        builder.Services.AddRateLimiter(
-            options =>
-            {
-                options.AddFixedWindowLimiter("FixedWindowPolicy", opt =>
-                {
-                    opt.Window = TimeSpan.FromSeconds(10);
-                    opt.PermitLimit = 3;
-                    opt.QueueLimit = 1;
-                    opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
-                }).RejectionStatusCode = 429;
-            }
-        );
         builder.Services.AddAppDependencyInjection(builder.Configuration, builder.Environment);
         builder.Host.AddSerilogConfiguration();
 
@@ -50,11 +36,12 @@ public static class Program
         app.UseRequestLocalization(options!.Value);
         #endregion
         app.UseMiddleware<GlobalExceptionHandling>();
+        app.UseRouting();
         app.UseCors(MyAppConstants.CorsAllowAllPolicy);
-        app.UseRateLimiter();
         app.UseHttpsRedirection();
         app.UseStaticFiles();
         app.UseAuthentication();
+        app.UseRateLimiter();
         app.UseAuthorization();
         app.MapControllers();
         app.Run();
