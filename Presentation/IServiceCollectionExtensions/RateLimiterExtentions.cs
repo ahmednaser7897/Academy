@@ -24,8 +24,8 @@ public static class RateLimiterExtentions
                         key,
                         _ => new FixedWindowRateLimiterOptions
                         {
-                            PermitLimit = 3,
-                            Window = TimeSpan.FromSeconds(5),
+                            PermitLimit = 5,
+                            Window = TimeSpan.FromSeconds(1),
                             AutoReplenishment = true,
                             QueueLimit = 0
                         });
