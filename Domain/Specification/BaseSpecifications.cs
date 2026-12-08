@@ -5,7 +5,16 @@ using Domain.Interfaces.Specification;
 
 
 namespace Domain.Specification;
-
+// we can use this class to create specifications for our entities,
+//  which can be used to filter, sort, and paginate the data returned from the repository.
+// The BaseSpecifications class is an abstract class that implements the ISpecification interface, which defines the contract for specifications.
+// The BaseSpecifications class provides methods for adding criteria, includes, order by expressions, and pagination to the specification.
+// The class is generic and can be used with any entity type that implements the IEntity interface, which defines the contract for entities with a primary key of type TKey.
+// The BaseSpecifications class can be extended to create custom specifications for specific entities, allowing for flexible and reusable query logic.
+// Expression vs Func: 
+// Expression is used to represent code in a tree-like data structure, allowing for analysis and manipulation of the code itself. 
+// Func is a delegate that represents a method that can be executed, allowing for dynamic invocation of methods at runtime.
+// we use Expression in specifications to define query criteria that can be translated into SQL queries by the underlying ORM (Object-Relational Mapping) framework, such as Entity Framework.
 public abstract class BaseSpecifications<TEntity, TKey>
 : ISpecification<TEntity, TKey>
 where TEntity : IEntity<TKey>
