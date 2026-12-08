@@ -21,7 +21,7 @@ where TEntity : IEntity<TKey>
         return true;
     }
 
-    public async Task<List<TEntity>> GetAll()
+    public async Task<IReadOnlyList<TEntity>> GetAll()
     {
         var value = await _context.Set<TEntity>().AsNoTracking().ToListAsync();
         return value;
@@ -57,7 +57,7 @@ where TEntity : IEntity<TKey>
 
     //=======================================================
 
-    public async Task<List<TEntity>> GetAllWithSpec(
+    public async Task<IReadOnlyList<TEntity>> GetAllWithSpec(
         ISpecification<TEntity, TKey> spec)
     {
         var baseQuery = _context.Set<TEntity>().AsNoTracking();

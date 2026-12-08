@@ -21,7 +21,7 @@ public class GetAllStudentsQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAllSt
     {
         Logger.LogInformation("Getting All {Student}s With Pagination", nameof(Student));
         var models = (await UnitOfWork.Students.GetAllWithSpec(new GetStudentSpec(request.PaginationParams)))
-                      .ConvertAll(c => StudentDto.FromEntit(c));
+                      .Select(c => StudentDto.FromEntit(c)).ToList();
 
         var count = await UnitOfWork.Students.CountWithSpec(
             new GetStudentSpec(new PaginationParams

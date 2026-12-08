@@ -22,7 +22,7 @@ public class GetAllCoursesQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAllCou
         Logger.LogInformation("Getting All {Course}s With Pagination", nameof(Course));
         //Get all Data with pagination and filter
         var models = (await UnitOfWork.Courses.GetAllWithSpec(new GetCourseSpec(request.PaginationParams)))
-                      .ConvertAll(c => CourseDto.FromEntit(c));
+                      .Select(c => CourseDto.FromEntit(c)).ToList();
         //Get count of all Data with same filter (without pagination)
         var count = await UnitOfWork.Courses.CountWithSpec(
             new GetCourseSpec(new PaginationParams

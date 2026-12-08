@@ -21,7 +21,7 @@ public class GetAllSchedulesQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAllS
     {
         Logger.LogInformation("Getting All {Schedule}s With Pagination", nameof(Schedule));
         var models = (await UnitOfWork.Schedules.GetAllWithSpec(new GetScheduleSpec(request.PaginationParams)))
-                      .ConvertAll(c => ScheduleDto.FromEntit(c));
+                      .Select(c => ScheduleDto.FromEntit(c)).ToList();
 
         var count = await UnitOfWork.Schedules.CountWithSpec(
             new GetScheduleSpec(new PaginationParams

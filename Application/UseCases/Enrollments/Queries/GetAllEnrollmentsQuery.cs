@@ -21,7 +21,7 @@ public class GetAllEnrollmentsQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAl
     {
         Logger.LogInformation("Getting All {Enrollment}s With Pagination", nameof(Enrollment));
         var models = (await UnitOfWork.Enrollments.GetAllWithSpec(new GetEnrollmentSpec(request.PaginationParams)))
-                      .ConvertAll(c => EnrollmentDto.FromEntit(c));
+                      .Select(c => EnrollmentDto.FromEntit(c)).ToList();
 
         var count = await UnitOfWork.Enrollments.CountWithSpec(
             new GetEnrollmentSpec(new PaginationParams

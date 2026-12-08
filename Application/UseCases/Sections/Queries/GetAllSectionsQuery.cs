@@ -21,7 +21,7 @@ public class GetAllSectionsQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAllSe
     {
         Logger.LogInformation("Getting All {Section}s With Pagination", nameof(Section));
         var models = (await UnitOfWork.Sections.GetAllWithSpec(new GetSectionSpec(request.PaginationParams)))
-                      .ConvertAll(c => SectionDto.FromEntit(c));
+                      .Select(c => SectionDto.FromEntit(c)).ToList();
 
         var count = await UnitOfWork.Sections.CountWithSpec(
             new GetSectionSpec(new PaginationParams
