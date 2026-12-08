@@ -16,17 +16,17 @@ public class CreateSectionCommandHandler(IUnitOfWork UnitOfWork, ILogger<CreateS
 {
     public async Task<BaseApiResponse<bool>> Handle(CreateSectionCommand request, CancellationToken cancellationToken)
     {
-        var course = await UnitOfWork.Courses.GetById(request.Dto.CourseId);
+        var course = await UnitOfWork.GetRepository<Course, int>().GetById(request.Dto.CourseId);
         if (course == null)
             return BaseApiResponse<bool>.Fail("Course not found");
-        var instructor = await UnitOfWork.Instructors.GetById(request.Dto.InstructorId ?? -1);
+        var instructor = await UnitOfWork.GetRepository<Instructor, int>().GetById(request.Dto.InstructorId ?? -1);
         if (instructor == null)
             return BaseApiResponse<bool>.Fail("Instructor not found");
-        var schedule = await UnitOfWork.Schedules.GetById(request.Dto.ScheduleId);
+        var schedule = await UnitOfWork.GetRepository<Schedule, int>().GetById(request.Dto.ScheduleId);
         if (schedule == null)
             return BaseApiResponse<bool>.Fail("Schedule not found");
         Logger.LogInformation("Creating {Section} With Name {Name}", nameof(Section), request.Dto.Name);
-        await UnitOfWork.Sections.Add(request.Dto.ToEntit());
+        await UnitOfWork.GetRepository<Section, int>().Add(request.Dto.ToEntit());
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Section)} created successfully") : BaseApiResponse<bool>.Fail("Failed to create section");
     }

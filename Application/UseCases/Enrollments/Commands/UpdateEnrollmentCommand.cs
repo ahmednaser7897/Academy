@@ -19,11 +19,11 @@
 //     public async Task<BaseApiResponse<bool>> Handle(UpdateEnrollmentCommand request, CancellationToken cancellationToken)
 //     {
 //         Logger.LogInformation("Updating {Enrollment} with Id {Id}", nameof(Enrollment), request.Id);
-//         var model = await UnitOfWork.Enrollments.GetById(request.Id);
+//         var model = await UnitOfWork.GetRepository<Enrollment, int>().GetById(request.Id);
 //         if (model == null)
 //             throw new NotFoundException(nameof(Enrollment), request.Id);
 //         request.Dto.Id = model.Id;
-//         await UnitOfWork.Enrollments.Update(request.Dto.ToEntit());
+//         await UnitOfWork.GetRepository<Enrollment, int>().Update(request.Dto.ToEntit());
 //         var state = await UnitOfWork.Complete();
 //         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Enrollment)} updated successfully") : BaseApiResponse<bool>.Fail("Failed to update enrollment");
 //     }

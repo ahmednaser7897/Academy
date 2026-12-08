@@ -17,7 +17,7 @@ public class GetOfficeByIdQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetOffice
     public async Task<BaseApiResponse<OfficeDto?>> Handle(GetOfficeByIdQuery request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Getting {Office} with Id {Id}", nameof(Office), request.Id);
-        var model = await UnitOfWork.Offices.GetById(request.Id)
+        var model = await UnitOfWork.GetRepository<Office, int>().GetById(request.Id)
         ?? throw new NotFoundException(nameof(Office), request.Id);
         return BaseApiResponse<OfficeDto?>.Success(
             data: OfficeDto.FromEntit(model),

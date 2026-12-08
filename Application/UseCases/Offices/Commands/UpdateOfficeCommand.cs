@@ -19,11 +19,11 @@ public class UpdateOfficeCommandHandler(IUnitOfWork UnitOfWork, ILogger<UpdateOf
     public async Task<BaseApiResponse<bool>> Handle(UpdateOfficeCommand request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Updating {Office} with Id {Id}", nameof(Office), request.Id);
-        var model = await UnitOfWork.Offices.GetById(request.Id);
+        var model = await UnitOfWork.GetRepository<Office, int>().GetById(request.Id);
         if (model == null)
             throw new NotFoundException(nameof(Office), request.Id);
         request.Dto.Id = model.Id;
-        await UnitOfWork.Offices.Update(request.Dto.ToEntit());
+        await UnitOfWork.GetRepository<Office, int>().Update(request.Dto.ToEntit());
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Office)} updated successfully") : BaseApiResponse<bool>.Fail("Failed to update Office");
     }

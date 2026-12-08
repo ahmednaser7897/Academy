@@ -20,10 +20,10 @@ public class GetAllSchedulesQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAllS
     public async Task<BaseApiResponse<List<ScheduleDto>>> Handle(GetAllSchedulesQuery request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Getting All {Schedule}s With Pagination", nameof(Schedule));
-        var models = (await UnitOfWork.Schedules.GetAllWithSpec(new GetScheduleSpec(request.PaginationParams)))
+        var models = (await UnitOfWork.GetRepository<Schedule, int>().GetAllWithSpec(new GetScheduleSpec(request.PaginationParams)))
                       .Select(c => ScheduleDto.FromEntit(c)).ToList();
 
-        var count = await UnitOfWork.Schedules.CountWithSpec(
+        var count = await UnitOfWork.GetRepository<Schedule, int>().CountWithSpec(
             new GetScheduleSpec(new PaginationParams
             {
                 Search = request.PaginationParams.Search,

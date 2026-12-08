@@ -16,7 +16,7 @@ public class CreateOfficeCommandHandler(IUnitOfWork UnitOfWork, ILogger<CreateOf
     public async Task<BaseApiResponse<bool>> Handle(CreateOfficeCommand request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Creating {Office} With Name {Name}", nameof(Office), request.Dto.Name);
-        await UnitOfWork.Offices.Add(request.Dto.ToEntit());
+        await UnitOfWork.GetRepository<Office, int>().Add(request.Dto.ToEntit());
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Office)} created successfully") : BaseApiResponse<bool>.Fail("Failed to create Office");
     }

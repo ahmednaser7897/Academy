@@ -19,9 +19,9 @@ public class UpdateCourseCommandHandler(IUnitOfWork UnitOfWork, ILogger<UpdateCo
     public async Task<BaseApiResponse<bool>> Handle(UpdateCourseCommand request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Updating {Course} with Id {Id}", nameof(Course), request.Id);
-        var model = await UnitOfWork.Courses.GetById(request.Id) ?? throw new NotFoundException(nameof(Course), request.Id);
+        var model = await UnitOfWork.GetRepository<Course, int>().GetById(request.Id) ?? throw new NotFoundException(nameof(Course), request.Id);
         request.Dto.Id = model.Id;
-        await UnitOfWork.Courses.Update(request.Dto.ToEntit());
+        await UnitOfWork.GetRepository<Course, int>().Update(request.Dto.ToEntit());
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Course)} updated successfully") : BaseApiResponse<bool>.Fail("Failed to update course");
     }

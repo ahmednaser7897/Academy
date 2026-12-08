@@ -20,10 +20,10 @@ public class GetAllSectionsQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAllSe
     public async Task<BaseApiResponse<List<SectionDto>>> Handle(GetAllSectionsQuery request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Getting All {Section}s With Pagination", nameof(Section));
-        var models = (await UnitOfWork.Sections.GetAllWithSpec(new GetSectionSpec(request.PaginationParams)))
+        var models = (await UnitOfWork.GetRepository<Section, int>().GetAllWithSpec(new GetSectionSpec(request.PaginationParams)))
                       .Select(c => SectionDto.FromEntit(c)).ToList();
 
-        var count = await UnitOfWork.Sections.CountWithSpec(
+        var count = await UnitOfWork.GetRepository<Section, int>().CountWithSpec(
             new GetSectionSpec(new PaginationParams
             {
                 Search = request.PaginationParams.Search,

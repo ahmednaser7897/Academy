@@ -19,11 +19,11 @@ public class UpdateSectionCommandHandler(IUnitOfWork UnitOfWork, ILogger<UpdateS
     public async Task<BaseApiResponse<bool>> Handle(UpdateSectionCommand request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Updating {Section} with Id {Id}", nameof(Section), request.Id);
-        var model = await UnitOfWork.Sections.GetById(request.Id);
+        var model = await UnitOfWork.GetRepository<Section, int>().GetById(request.Id);
         if (model == null)
             throw new NotFoundException(nameof(Section), request.Id);
         request.Dto.Id = model.Id;
-        await UnitOfWork.Sections.Update(request.Dto.ToEntit());
+        await UnitOfWork.GetRepository<Section, int>().Update(request.Dto.ToEntit());
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Section)} updated successfully") : BaseApiResponse<bool>.Fail("Failed to update section");
     }

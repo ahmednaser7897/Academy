@@ -18,7 +18,7 @@ public class GetScheduleByIdQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetSche
     public async Task<BaseApiResponse<ScheduleDto?>> Handle(GetScheduleByIdQuery request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Getting {Schedule} with Id {Id}", nameof(Schedule), request.Id);
-        var model = await UnitOfWork.Schedules.GetById(request.Id)
+        var model = await UnitOfWork.GetRepository<Schedule, int>().GetById(request.Id)
         ?? throw new NotFoundException(nameof(Schedule), request.Id);
         return BaseApiResponse<ScheduleDto?>.Success(
             data: ScheduleDto.FromEntit(model),

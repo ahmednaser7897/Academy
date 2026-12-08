@@ -1,18 +1,12 @@
-using Domain.Entities;
+using Domain.Abstraction;
 using Domain.Interfaces.Repositories;
 
 namespace Domain.Interfaces.UnitOfWork;
 
-public interface IUnitOfWork : IDisposable
+public interface IUnitOfWork : IDisposable, IAsyncDisposable
 {
-    public IBaseRepository<Course, int> Courses { get; }
-    public IBaseRepository<Enrollment, int> Enrollments { get; }
-    public IBaseRepository<Instructor, int> Instructors { get; }
-    public IBaseRepository<Office, int> Offices { get; }
-    public IBaseRepository<Schedule, int> Schedules { get; }
-    public IBaseRepository<Section, int> Sections { get; }
-    public IBaseRepository<Student, int> Students { get; }
-    public IBaseRepository<RefreshToken, int> RefreshTokens { get; }
+    public IBaseRepository<TEntity, TKey> GetRepository<TEntity, TKey>() where TEntity : IEntity<TKey>;
+
     Task BeginTransactionAsync(
        CancellationToken cancellationToken = default);
 
@@ -21,6 +15,10 @@ public interface IUnitOfWork : IDisposable
 
     Task RollbackTransactionAsync(
         CancellationToken cancellationToken = default);
+
+    Task<int> ExecuteSqlCommandAsync(string sql, params object[] parameters);
+
+    Task<List<TResult>> ExecuteSqlInterpolatedAsync<TResult>(FormattableString sql) where TResult : class;
 
     public Task<int> Complete();
 }

@@ -17,10 +17,10 @@ public class DeleteScheduleCommandHandler(IUnitOfWork UnitOfWork, ILogger<Delete
     public async Task<BaseApiResponse<bool>> Handle(DeleteScheduleCommand request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Deleting {Schedule} With Id {Id}", nameof(Schedule), request.Id);
-        var model = await UnitOfWork.Schedules.GetById(request.Id);
+        var model = await UnitOfWork.GetRepository<Schedule, int>().GetById(request.Id);
         if (model == null)
             throw new NotFoundException(nameof(Schedule), request.Id);
-        await UnitOfWork.Schedules.Remove(model.Id);
+        await UnitOfWork.GetRepository<Schedule, int>().Remove(model.Id);
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Schedule)} deleted successfully") : BaseApiResponse<bool>.Fail("Failed to delete schedule");
     }

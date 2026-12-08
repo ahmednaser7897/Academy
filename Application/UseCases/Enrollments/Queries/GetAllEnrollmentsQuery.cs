@@ -20,10 +20,10 @@ public class GetAllEnrollmentsQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAl
     public async Task<BaseApiResponse<List<EnrollmentDto>>> Handle(GetAllEnrollmentsQuery request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Getting All {Enrollment}s With Pagination", nameof(Enrollment));
-        var models = (await UnitOfWork.Enrollments.GetAllWithSpec(new GetEnrollmentSpec(request.PaginationParams)))
+        var models = (await UnitOfWork.GetRepository<Enrollment, int>().GetAllWithSpec(new GetEnrollmentSpec(request.PaginationParams)))
                       .Select(c => EnrollmentDto.FromEntit(c)).ToList();
 
-        var count = await UnitOfWork.Enrollments.CountWithSpec(
+        var count = await UnitOfWork.GetRepository<Enrollment, int>().CountWithSpec(
             new GetEnrollmentSpec(new PaginationParams
             {
                 Search = request.PaginationParams.Search,

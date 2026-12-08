@@ -20,10 +20,10 @@ public class GetAllInstructorsQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAl
     public async Task<BaseApiResponse<List<InstructorDto>>> Handle(GetAllInstructorsQuery request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Getting All {Instructor}s With Pagination", nameof(Instructor));
-        var models = (await UnitOfWork.Instructors.GetAllWithSpec(new GetInstructorSpec(request.PaginationParams)))
+        var models = (await UnitOfWork.GetRepository<Instructor, int>().GetAllWithSpec(new GetInstructorSpec(request.PaginationParams)))
                       .Select(c => InstructorDto.FromEntit(c)).ToList();
 
-        var count = await UnitOfWork.Instructors.CountWithSpec(
+        var count = await UnitOfWork.GetRepository<Instructor, int>().CountWithSpec(
             new GetInstructorSpec(new PaginationParams
             {
                 Search = request.PaginationParams.Search,

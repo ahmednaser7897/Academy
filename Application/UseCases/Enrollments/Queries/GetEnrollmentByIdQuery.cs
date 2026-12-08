@@ -19,7 +19,7 @@ public class GetEnrollmentByIdQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetEn
     public async Task<BaseApiResponse<EnrollmentDto?>> Handle(GetEnrollmentByIdQuery request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Getting {Enrollment} with Id {Id}", nameof(Enrollment), request.Id);
-        var model = await UnitOfWork.Enrollments.GetByIdWithSpec(new GetEnrollmentSpec(null), request.Id)
+        var model = await UnitOfWork.GetRepository<Enrollment, int>().GetByIdWithSpec(new GetEnrollmentSpec(null), request.Id)
         ?? throw new NotFoundException(nameof(Enrollment), request.Id);
         return BaseApiResponse<EnrollmentDto?>.Success(
             data: EnrollmentDto.FromEntit(model),

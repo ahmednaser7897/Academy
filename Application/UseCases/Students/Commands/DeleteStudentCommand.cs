@@ -17,10 +17,10 @@
 //     public async Task<BaseApiResponse<bool>> Handle(DeleteStudentCommand request, CancellationToken cancellationToken)
 //     {
 //         Logger.LogInformation("Deleting {Student} With Id {Id}", nameof(Student), request.Id);
-//         var model = await UnitOfWork.Students.GetById(request.Id);
+//         var model = await UnitOfWork.GetRepository<Student, int>().GetById(request.Id);
 //         if (model == null)
 //             throw new NotFoundException(nameof(Student), request.Id);
-//         await UnitOfWork.Students.Remove(model.Id);
+//         await UnitOfWork.GetRepository<Student, int>().Remove(model.Id);
 //         var state = await UnitOfWork.Complete();
 //         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Student)} deleted successfully") : BaseApiResponse<bool>.Fail("Failed to delete student");
 //     }

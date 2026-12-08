@@ -21,10 +21,10 @@ public class GetAllCoursesQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAllCou
     {
         Logger.LogInformation("Getting All {Course}s With Pagination", nameof(Course));
         //Get all Data with pagination and filter
-        var models = (await UnitOfWork.Courses.GetAllWithSpec(new GetCourseSpec(request.PaginationParams)))
+        var models = (await UnitOfWork.GetRepository<Course, int>().GetAllWithSpec(new GetCourseSpec(request.PaginationParams)))
                       .Select(c => CourseDto.FromEntit(c)).ToList();
         //Get count of all Data with same filter (without pagination)
-        var count = await UnitOfWork.Courses.CountWithSpec(
+        var count = await UnitOfWork.GetRepository<Course, int>().CountWithSpec(
             new GetCourseSpec(new PaginationParams
             {
                 Search = request.PaginationParams.Search,

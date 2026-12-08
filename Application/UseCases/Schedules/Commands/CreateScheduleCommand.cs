@@ -17,7 +17,7 @@ public class CreateScheduleCommandHandler(IUnitOfWork UnitOfWork, ILogger<Create
     public async Task<BaseApiResponse<bool>> Handle(CreateScheduleCommand request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Creating {Schedule} With Title {Title}", nameof(Schedule), request.Dto.Title);
-        await UnitOfWork.Schedules.Add(request.Dto.ToEntit());
+        await UnitOfWork.GetRepository<Schedule, int>().Add(request.Dto.ToEntit());
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Schedule)} created successfully") : BaseApiResponse<bool>.Fail("Failed to create schedule");
     }

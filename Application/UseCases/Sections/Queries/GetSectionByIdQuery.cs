@@ -19,7 +19,7 @@ public class GetSectionByIdQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetSecti
     public async Task<BaseApiResponse<SectionDto?>> Handle(GetSectionByIdQuery request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Getting {Section} with Id {Id}", nameof(Section), request.Id);
-        var model = await UnitOfWork.Sections.GetByIdWithSpec(new GetSectionSpec(null), request.Id)
+        var model = await UnitOfWork.GetRepository<Section, int>().GetByIdWithSpec(new GetSectionSpec(null), request.Id)
             ?? throw new NotFoundException(nameof(Section), request.Id);
         return BaseApiResponse<SectionDto?>.Success(
             data: SectionDto.FromEntit(model),

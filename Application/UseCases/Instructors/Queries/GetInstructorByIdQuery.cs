@@ -19,7 +19,7 @@ public class GetInstructorByIdQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetIn
     public async Task<BaseApiResponse<InstructorDto?>> Handle(GetInstructorByIdQuery request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Getting {Instructor} with Id {Id}", nameof(Instructor), request.Id);
-        var model = await UnitOfWork.Instructors.GetByIdWithSpec(new GetInstructorSpec(null), request.Id)
+        var model = await UnitOfWork.GetRepository<Instructor, int>().GetByIdWithSpec(new GetInstructorSpec(null), request.Id)
         ?? throw new NotFoundException(nameof(Instructor), request.Id);
         return BaseApiResponse<InstructorDto?>.Success(
             data: InstructorDto.FromEntit(model),

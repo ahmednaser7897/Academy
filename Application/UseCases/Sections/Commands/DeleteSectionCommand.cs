@@ -17,10 +17,10 @@ public class DeleteSectionCommandHandler(IUnitOfWork UnitOfWork, ILogger<DeleteS
     public async Task<BaseApiResponse<bool>> Handle(DeleteSectionCommand request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Deleting {Section} With Id {Id}", nameof(Section), request.Id);
-        var model = await UnitOfWork.Sections.GetById(request.Id);
+        var model = await UnitOfWork.GetRepository<Section, int>().GetById(request.Id);
         if (model == null)
             throw new NotFoundException(nameof(Section), request.Id);
-        await UnitOfWork.Sections.Remove(model.Id);
+        await UnitOfWork.GetRepository<Section, int>().Remove(model.Id);
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Section)} deleted successfully") : BaseApiResponse<bool>.Fail("Failed to delete section");
     }

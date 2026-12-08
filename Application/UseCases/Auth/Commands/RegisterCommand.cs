@@ -61,12 +61,12 @@ public class RegisterQueryHandler(IAuthService Repository, IUnitOfWork UnitOfWor
         {
             UserId = userId,
         };
-        await UnitOfWork.Students.Add(user);
+        await UnitOfWork.GetRepository<Student, int>().Add(user);
         await UnitOfWork.Complete();
     }
     async Task CreateInstructor(string userId, int officeId)
     {
-        var isExitsOffice = await UnitOfWork.Offices.GetById(officeId);
+        var isExitsOffice = await UnitOfWork.GetRepository<Office, int>().GetById(officeId);
         if (isExitsOffice != null)
         {
             var user = new Instructor
@@ -74,7 +74,7 @@ public class RegisterQueryHandler(IAuthService Repository, IUnitOfWork UnitOfWor
                 UserId = userId,
                 OfficeId = officeId,
             };
-            await UnitOfWork.Instructors.Add(user);
+            await UnitOfWork.GetRepository<Instructor, int>().Add(user);
             await UnitOfWork.Complete();
         }
         else

@@ -49,13 +49,13 @@ public class DeleteUserCommandHandler(IAuthService Repository, IUnitOfWork UnitO
     public async Task DeleteStudent(string UserId)
     {
         Logger.LogInformation("Delete Student");
-        var Students = await UnitOfWork.Students.GetAllWithSpec(new GetStudentWuthUserSpec(UserId));
+        var Students = await UnitOfWork.GetRepository<Student, int>().GetAllWithSpec(new GetStudentWuthUserSpec(UserId));
         if (Students.Count == 0)
         {
             throw new NotFoundException(resourceName: "Student", id: UserId);
         }
         var Student = Students[0];
-        var value = await UnitOfWork.Students.Remove(Student.Id);
+        var value = await UnitOfWork.GetRepository<Student, int>().Remove(Student.Id);
         if (!value)
         {
             throw new BadRequestException("Failed to delete student");
@@ -64,13 +64,13 @@ public class DeleteUserCommandHandler(IAuthService Repository, IUnitOfWork UnitO
     public async Task DeleteInstructor(string UserId)
     {
         Logger.LogInformation("Delete Instructor");
-        var Instructors = await UnitOfWork.Instructors.GetAllWithSpec(new GetInstructorWuthUserSpec(UserId));
+        var Instructors = await UnitOfWork.GetRepository<Instructor, int>().GetAllWithSpec(new GetInstructorWuthUserSpec(UserId));
         if (Instructors.Count == 0)
         {
             throw new NotFoundException(resourceName: "Instructor", id: UserId);
         }
         var Instructor = Instructors[0];
-        var value = await UnitOfWork.Instructors.Remove(Instructor.Id);
+        var value = await UnitOfWork.GetRepository<Instructor, int>().Remove(Instructor.Id);
         if (!value)
         {
             throw new BadRequestException("Failed to delete Instructor");

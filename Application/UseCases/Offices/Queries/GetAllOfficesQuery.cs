@@ -21,10 +21,10 @@ public class GetAllOfficesQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetAllOff
     {
         Logger.LogInformation("Getting All {Office}s With Pagination", nameof(Office));
         //Get all Data with pagination and filter
-        var models = (await UnitOfWork.Offices.GetAllWithSpec(new GetOfficeSpec(request.PaginationParams)))
+        var models = (await UnitOfWork.GetRepository<Office, int>().GetAllWithSpec(new GetOfficeSpec(request.PaginationParams)))
                       .Select(c => OfficeDto.FromEntit(c)).ToList();
         //Get count of all Data with same filter (without pagination)
-        var count = await UnitOfWork.Offices.CountWithSpec(
+        var count = await UnitOfWork.GetRepository<Office, int>().CountWithSpec(
             new GetOfficeSpec(new PaginationParams
             {
                 Search = request.PaginationParams.Search,

@@ -16,7 +16,7 @@ public class CreateCourseCommandHandler(IUnitOfWork UnitOfWork, ILogger<CreateCo
     public async Task<BaseApiResponse<bool>> Handle(CreateCourseCommand request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Creating {Course} With Name {Name}", nameof(Course), request.Dto.NameEn);
-        await UnitOfWork.Courses.Add(request.Dto.ToEntit());
+        await UnitOfWork.GetRepository<Course, int>().Add(request.Dto.ToEntit());
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Course)} created successfully") : BaseApiResponse<bool>.Fail("Failed to create course");
     }

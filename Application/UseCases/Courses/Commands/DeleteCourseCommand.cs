@@ -16,10 +16,10 @@ public class DeleteCourseCommandHandler(IUnitOfWork UnitOfWork, ILogger<DeleteCo
     public async Task<BaseApiResponse<bool>> Handle(DeleteCourseCommand request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Deleting {Course} With Id {Id}", nameof(Course), request.Id);
-        var model = await UnitOfWork.Courses.GetById(request.Id);
+        var model = await UnitOfWork.GetRepository<Course, int>().GetById(request.Id);
         if (model == null)
             throw new NotFoundException(nameof(Course), request.Id);
-        await UnitOfWork.Courses.Remove(model.Id);
+        await UnitOfWork.GetRepository<Course, int>().Remove(model.Id);
         var state = await UnitOfWork.Complete();
         return state > 0 ? BaseApiResponse<bool>.Success(true, $"{nameof(Course)} deleted successfully") : BaseApiResponse<bool>.Fail("Failed to delete course");
     }

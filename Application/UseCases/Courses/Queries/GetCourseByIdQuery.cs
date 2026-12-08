@@ -17,7 +17,7 @@ public class GetCourseByIdQueryHandler(IUnitOfWork UnitOfWork, ILogger<GetCourse
     public async Task<BaseApiResponse<CourseDto?>> Handle(GetCourseByIdQuery request, CancellationToken cancellationToken)
     {
         Logger.LogInformation("Getting {Course} with Id {Id}", nameof(Course), request.Id);
-        var model = await UnitOfWork.Courses.GetById(request.Id)
+        var model = await UnitOfWork.GetRepository<Course, int>().GetById(request.Id)
         ?? throw new NotFoundException(nameof(Course), request.Id);
         return BaseApiResponse<CourseDto?>.Success(
             data: CourseDto.FromEntit(model),
