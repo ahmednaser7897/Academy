@@ -19,9 +19,13 @@ public static class IdentityExtentions
             options.Password.RequireUppercase = true;
             options.Password.RequiredLength = 8;
             options.Password.RequireNonAlphanumeric = true;
+            // this enable otp to be generated for email confirmation and password reset
+            //otp = userManager.GenerateEmailConfirmationTokenAsync(user);
+            options.Tokens.PasswordResetTokenProvider = TokenOptions.DefaultEmailProvider;
         }
         ).AddClaimsPrincipalFactory<AppUserClaimsPrincipalFactory>()
         .AddRoles<IdentityRole>()
-        .AddEntityFrameworkStores<AppDbContext>();
+        .AddEntityFrameworkStores<AppDbContext>()
+        .AddDefaultTokenProviders();
     }
 }

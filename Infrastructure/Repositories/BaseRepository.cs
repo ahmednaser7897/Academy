@@ -86,7 +86,7 @@ where TEntity : IEntity<TKey>
     public async Task<int> CountWithSpec(ISpecification<TEntity, TKey> spec)
     {
         var value = (await GetAllWithSpec(spec)).Count;
-        System.Console.WriteLine($"Count With Specification is {value}");
+        Console.WriteLine($"Count With Specification is {value}");
         return value;
     }
     //=======================================================

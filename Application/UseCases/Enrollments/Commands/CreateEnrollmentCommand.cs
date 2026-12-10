@@ -1,7 +1,6 @@
 using Application.DTOs.Enrollments;
 using Application.DTOs.Response;
 using Domain.Entities;
-using Domain.Exceptions;
 using Domain.Interfaces.UnitOfWork;
 using Domain.Specification.Enrollments;
 using MediatR;

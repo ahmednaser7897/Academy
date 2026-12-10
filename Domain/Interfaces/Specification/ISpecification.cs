@@ -6,7 +6,6 @@ namespace Domain.Interfaces.Specification;
 
 public interface ISpecification<TEntity, TKey> where TEntity : IEntity<TKey>
 {
-
     //1- where condition
     Expression<Func<TEntity, bool>>? Criteria { get; }
 
